@@ -310,6 +310,31 @@ def create_task(
         if (
             stop_at == "video"
             and isinstance(body, TaskVideoRequest)
+            and body.video_source == "loopling"
+            and not body.confirm_loopling_charge
+        ):
+            raise ValueError("confirm_loopling_charge must be true with video_source=loopling")
+        if (
+            stop_at == "video"
+            and isinstance(body, TaskVideoRequest)
+            and body.video_source == "beatapi"
+            and not body.confirm_beatapi_charge
+        ):
+            raise ValueError(
+                "confirm_beatapi_charge must be true with video_source=beatapi"
+            )
+        if (
+            stop_at == "video"
+            and isinstance(body, TaskVideoRequest)
+            and body.video_source == "studiorouter"
+            and not body.confirm_studiorouter_charge
+        ):
+            raise ValueError(
+                "confirm_studiorouter_charge must be true with video_source=studiorouter"
+            )
+        if (
+            stop_at == "video"
+            and isinstance(body, TaskVideoRequest)
             and body.subtitle_enabled
         ):
             tm.video.validate_subtitle_colors(body)

@@ -914,6 +914,14 @@ ainestra_api_key = ""
 ainestra_base_url = ""
 ainestra_model_name = ""
 
+# Voight, a prepaid OpenAI-compatible API for open and commercial models (Qwen, GLM, Mistral, Muse Glimmer, gpt-oss and more).
+# API key: https://dashboard.voight.xyz/keys
+# Model list and prices: https://voight.xyz/models
+# Docs: https://docs.voight.xyz/gateway/quickstart
+voight_api_key = ""
+voight_base_url = ""
+voight_model_name = ""
+
 # OpenAI or another OpenAI Chat Completions-compatible provider.
 # API key: https://platform.openai.com/api-keys
 openai_api_key = ""
@@ -1137,6 +1145,12 @@ subtitle_provider = "edge"
 # Available values: "libx264", "h264_nvenc", "h264_amf", "h264_qsv",
 # "h264_mf", "h264_videotoolbox".
 # video_codec = "libx264"
+
+# Join the processed clips by stream copy instead of encoding the whole video
+# again. Off by default. Only for libx264 clips, and needs FFmpeg 4.4 or newer.
+# If the clips differ or the copy fails or times out, they are re-encoded as
+# before, with a time limit of its own, and the log says so.
+# video_concat_stream_copy = false
 
 # -----------------------------------------------------------------------------
 # Storage and Task Runtime / 存储与任务运行
